@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compte rendu : Infrastructure GSB13 | Romain Guil</title>
+    <meta name="description" content="Compte rendu des missions GSB (BTS SIO SISR) : Active Directory, DNS, DHCP, VLAN, routeur Linux, serveur Web Apache/PHP/MariaDB, HTTPS et OpenSSL.">
+    <meta name="theme-color" content="#E57000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .proof-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; }
+        .proof-item { background: #fff; border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); border-top: 4px solid var(--proxmox-color); min-width: 0; }
+        .proof-item.blue { border-top-color: var(--windows-color); }
+        .proof-item.green { border-top-color: var(--accent-color); }
+        .proof-item h3 { margin-bottom: 0.4rem; }
+        .proof-item h4 { margin: 1.4rem 0 0.4rem; font-size: 1rem; }
+        .proof-item p { color: var(--text-light); margin-bottom: 0.6rem; }
+        .proof-item p strong, .proof-item li strong { color: var(--text-color); }
+        .proof-item ul, .proof-item ol { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; color: var(--text-light); }
+        .proof-item ul { list-style: disc; }
+        .proof-item ol { list-style: decimal; }
+        .proof-item li { margin: 0.25rem 0; }
+        .proof-item img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); cursor: zoom-in; transition: transform 0.3s ease; display: block; }
+        .proof-item img:hover { transform: scale(1.02); }
+        .goal { font-size: 1.02rem; }
+        .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+        .figs.single { grid-template-columns: 1fr; }
+        figure { margin: 0; min-width: 0; }
+        figcaption { font-size: 0.85rem; color: var(--text-light); margin-top: 0.4rem; }
+        pre { background: #1e1e1e; color: #e6e6e6; border-radius: 8px; padding: 1rem; overflow-x: auto; font: 0.82rem/1.5 Consolas, "Courier New", monospace; margin: 0.6rem 0 1rem; white-space: pre; }
+        pre .c { color: #8a9a5b; }
+        code { font-family: Consolas, "Courier New", monospace; font-size: 0.88em; background: #f1f1f1; border-radius: 4px; padding: 1px 4px; color: var(--text-color); }
+        .table-wrap { overflow-x: auto; margin: 0.8rem 0; }
+        table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+        th, td { border: 1px solid var(--border-color); padding: 0.45rem 0.7rem; text-align: left; vertical-align: top; }
+        th { background: var(--bg-color); }
+        td.ok { color: #2e7d32; font-weight: 600; }
+        .note { border-left: 3px solid var(--proxmox-color); background: #fff7ef; padding: 0.7rem 1rem; border-radius: 0 8px 8px 0; margin-top: 1rem; font-size: 0.93rem; color: var(--text-color); }
+        .summary-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
+        .doc-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.5rem; }
+        .back-btn { display: inline-block; margin-bottom: 2rem; color: var(--text-light); font-weight: 500; transition: color 0.3s ease; }
+        .back-btn:hover { color: var(--proxmox-color); }
+        .toc ol { columns: 2; column-gap: 2.5rem; }
+        .toc a { color: var(--text-color); }
+        .toc a:hover { color: var(--proxmox-color); }
+        @media (max-width: 768px) {
+            .proof-item { padding: 1.3rem; }
+            .toc ol { columns: 1; }
+            .doc-buttons a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">RG<span>.</span></a>
+            <a href="index.html#projects" class="nav-back"><i class="fas fa-th-large"></i> Tous les projets</a>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <a href="index.html#projects" class="back-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
+
+        <div class="page-header" style="margin-top: 0;">
+            <span class="badge windows">Compte rendu de TP</span>
+            <h1 style="margin-top: 1rem;">Infrastructure <span>GSB13</span></h1>
+            <p>Missions 1 à 6 et séquence 6 (bloc 2) du contexte GSB : annuaire, réseau segmenté en VLAN, serveur Web d'entreprise sécurisé en HTTPS. Réalisé sur une ferme VMware vSphere du lycée.</p>
+            <div class="summary-tags">
+                <span class="tag">Active Directory</span><span class="tag">DNS / DHCP</span><span class="tag">GPO</span>
+                <span class="tag">VLAN</span><span class="tag">Routeur Linux (iptables)</span><span class="tag">Apache / PHP / MariaDB</span>
+                <span class="tag">HTTPS / PKI</span><span class="tag">OpenSSL</span>
+            </div>
+            <div class="doc-buttons" style="justify-content: center;">
+                <a href="assets/GSB13-Compte-rendu.pdf" target="_blank" class="btn-primary"><i class="fas fa-file-pdf"></i> Compte rendu complet (PDF)</a>
+            </div>
+        </div>
+
+        <div class="proof-grid">
+
+            <!-- Sommaire -->
+            <div class="proof-item blue toc">
+                <h3>Sommaire</h3>
+                <ol>
+                    <li><a href="#infra">L'infrastructure finale</a></li>
+                    <li><a href="#m2">AD, DNS et DHCP (missions 1-2)</a></li>
+                    <li><a href="#m3">Utilisateurs, groupes et GPO</a></li>
+                    <li><a href="#m4">Tolérance de panne AD / DNS</a></li>
+                    <li><a href="#m5">VLAN et routeur virtuel</a></li>
+                    <li><a href="#m6">Serveur intranet WEBVISLAB</a></li>
+                    <li><a href="#s6">Apache, OpenSSL et HTTPS</a></li>
+                    <li><a href="#bilan">Bilan et difficultés</a></li>
+                </ol>
+            </div>
+
+            <!-- Infra -->
+            <div class="proof-item blue" id="infra">
+                <h3 class="text-windows">1. L'infrastructure finale</h3>
+                <p class="goal">Domaine <strong>GSB13.local</strong>, réseau 172.18.13.0/24 découpé en 4 VLAN. Un routeur Linux (REZOLAB) relie les VLAN, distribue les adresses (DHCP) et filtre les flux.</p>
+<pre>                         Internet (réseau du labo)
+                                   |
+                     REZOLAB  routeur / DHCP / NAT / pare-feu
+      _____________________________|______________________________
+     |                    |                     |                  |
+  VLAN 1 (.0/26)      VLAN 10 (.64/26)      VLAN 150 (.128/27)  VLAN 200 (.160/28)
+  LABANNU1 .30 (DC)   postes du service     visiteurs           démonstration
+  LABANNU2 .31 (DC)   informatique          DNS + Internet       serveurs seulement
+  WEBVISLAB .40 (Web HTTPS + AC GSB13)      seulement</pre>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>VLAN</th><th>Rôle</th><th>Réseau</th><th>Passerelle</th><th>DHCP</th><th>Accès autorisé</th></tr>
+                        <tr><td>1</td><td>Serveurs</td><td>172.18.13.0/26</td><td>.10</td><td>IP fixes</td><td>tout</td></tr>
+                        <tr><td>10</td><td>Réseau &amp; système</td><td>172.18.13.64/26</td><td>.65</td><td>.70 – .126</td><td>serveurs</td></tr>
+                        <tr><td>150</td><td>Visiteurs</td><td>172.18.13.128/27</td><td>.129</td><td>.130 – .158</td><td>DNS + Internet</td></tr>
+                        <tr><td>200</td><td>Démonstration</td><td>172.18.13.160/28</td><td>.161</td><td>.162 – .174</td><td>serveurs</td></tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- M2 -->
+            <div class="proof-item blue" id="m2">
+                <h3 class="text-windows">2. Annuaire, DNS et DHCP (missions 1 et 2)</h3>
+                <p class="goal"><strong>Objectif :</strong> comprendre le contexte GSB puis faire fonctionner l'annuaire, la résolution de noms et l'adressage automatique.</p>
+                <ul>
+                    <li><strong>LABANNU1</strong> (Windows Server 2019) : IP fixe .30, rôles AD DS + DNS, domaine GSB13.local.</li>
+                    <li><strong>REZOLAB</strong> (Debian 11) : passerelle vers Internet (NAT iptables) et serveur DHCP <code>dnsmasq</code>.</li>
+                </ul>
+<pre><span class="c"># /etc/dnsmasq.conf (REZOLAB)</span>
+dhcp-range=172.18.13.31,172.18.13.254,12h
+dhcp-option=3,172.18.13.10        <span class="c"># passerelle</span>
+dhcp-option=6,172.18.13.30        <span class="c"># DNS</span>
+dnsmasq --test &amp;&amp; systemctl restart dnsmasq
+Get-ADDomainController -Filter *  <span class="c"># vérification sur LABANNU1</span></pre>
+                <div class="figs single">
+                    <figure><img src="assets/images/gsb13/m2-labannu1-dc.jpg" alt="LABANNU1 est contrôleur de GSB13.local avec les rôles FSMO" loading="lazy"><figcaption>LABANNU1 : contrôleur de domaine, catalogue global, rôles FSMO.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m2-rezolab-dnsmasq.jpg" alt="Configuration DHCP dnsmasq de REZOLAB" loading="lazy"><figcaption>Configuration DHCP de REZOLAB, vérifiée par <code>dnsmasq --test</code>.</figcaption></figure>
+                </div>
+            </div>
+
+            <!-- M3 -->
+            <div class="proof-item blue" id="m3">
+                <h3 class="text-windows">3. Utilisateurs, groupes et GPO (mission 3)</h3>
+                <p class="goal"><strong>Objectif :</strong> créer les comptes du cahier des charges, les ranger dans des UO et groupes, et appliquer des stratégies.</p>
+                <ul>
+                    <li>5 comptes (employés, comptable, direction, secrétaire), UO <code>Uo_Cpte</code> → Administratif / Employé.</li>
+                    <li>Groupes globaux Administratif et Employé, GPO liées aux UO (panneau de configuration, imprimantes, regedit, écran de veille).</li>
+                    <li>Mots de passe : <strong>12 caractères minimum</strong>, 90 jours maximum, historique de 24.</li>
+                </ul>
+<pre><span class="c"># équivalent PowerShell de ce qui a été fait dans dsa.msc / gpmc.msc</span>
+New-ADOrganizationalUnit -Name Uo_Cpte
+Add-ADGroupMember Administratif ETuvu,PRucar,JTour
+Set-ADDefaultDomainPasswordPolicy gsb13.local -MinPasswordLength 12 -MaxPasswordAge 90.00:00:00</pre>
+                <div class="figs single">
+                    <figure><img src="assets/images/gsb13/m3-utilisateurs.jpg" alt="Les comptes du cahier des charges dans l'annuaire" loading="lazy"><figcaption>Les comptes du cahier des charges dans l'annuaire.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m3-strategie-mdp-12.jpg" alt="Stratégie de mot de passe du domaine" loading="lazy"><figcaption>Stratégie de mot de passe : 12 caractères, 90 jours.</figcaption></figure>
+                </div>
+            </div>
+
+            <!-- M4 -->
+            <div class="proof-item blue" id="m4">
+                <h3 class="text-windows">4. Tolérance de panne AD et DNS (mission 4)</h3>
+                <p class="goal"><strong>Objectif :</strong> si LABANNU1 tombe, les sessions et le DNS doivent continuer : ajout d'un 2<sup>e</sup> contrôleur, <strong>LABANNU2</strong> (.31).</p>
+                <ol>
+                    <li>Première promotion refusée : la VM était un clone de LABANNU1, donc <strong>même SID</strong> → <code>sysprep /generalize</code>.</li>
+                    <li>Promotion de LABANNU2, DNS croisés entre les deux DC, 2<sup>e</sup> DNS distribué par DHCP.</li>
+                    <li>Un DHCP en double (VM clonée) a été trouvé et coupé.</li>
+                </ol>
+<pre>C:\Windows\System32\Sysprep\sysprep.exe /generalize /oobe /reboot
+Install-ADDSDomainController -DomainName gsb13.local -InstallDns -Credential (Get-Credential)
+Get-ADReplicationFailure -Target LABANNU2
+set logonserver        <span class="c"># sur le poste, LABANNU1 éteint -> \\LABANNU2</span></pre>
+                <div class="figs">
+                    <figure><img src="assets/images/gsb13/m4-erreur-sid.jpg" alt="Erreur SID identique lors de la promotion" loading="lazy"><figcaption>L'erreur « SID identique » d'une VM clonée.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m4-deux-dc.jpg" alt="Les deux contrôleurs de domaine" loading="lazy"><figcaption>Les deux contrôleurs du domaine.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m4-replication.jpg" alt="Réplication AD sans échec" loading="lazy"><figcaption>Réplication sans échec entre les deux DC.</figcaption></figure>
+                </div>
+                <p class="note">Test de panne : LABANNU1 éteint, la session d'un poste s'ouvre quand même, validée par LABANNU2.</p>
+            </div>
+
+            <!-- M5 -->
+            <div class="proof-item" id="m5">
+                <h3 class="text-proxmox">5. VLAN, routeur et commutateur virtuels (mission 5)</h3>
+                <p class="goal"><strong>Objectif :</strong> séparer les services en VLAN. Chaque service n'accède qu'aux serveurs ; les visiteurs n'ont que DNS, DHCP et Internet.</p>
+                <ul>
+                    <li><strong>Commutateur</strong> = vSwitch ESXi, un groupe de ports par VLAN.</li>
+                    <li><strong>Routeur</strong> = REZOLAB avec une carte par VLAN, routage IP activé.</li>
+                    <li><strong>Pare-feu</strong> iptables (équivalent des ACL) : tout refusé par défaut, puis ouvert au cas par cas.</li>
+                </ul>
+<pre>iptables -P FORWARD DROP                                              <span class="c"># tout est interdit par défaut</span>
+iptables -A FORWARD -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+iptables -A FORWARD -i ens256 -o ens192 -d 172.18.13.0/26 -j ACCEPT   <span class="c"># VLAN 10 -> serveurs</span>
+iptables -A FORWARD -i ens161 -o ens192 -d 172.18.13.30 -p udp --dport 53 -j ACCEPT  <span class="c"># visiteurs -> DNS</span>
+iptables -A FORWARD -i ens161 -d 172.16.0.0/12 -j DROP                <span class="c"># visiteurs -> réseau interne : non</span>
+iptables -A FORWARD -i ens161 -o ens224 -j ACCEPT                     <span class="c"># visiteurs -> Internet</span>
+iptables -t nat -A POSTROUTING -s 172.18.13.128/27 -o ens224 -j MASQUERADE
+dhcp-range=set:v10,172.18.13.70,172.18.13.126,255.255.255.192,12h    <span class="c"># une plage par VLAN</span></pre>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Depuis</th><th>Test</th><th>Résultat</th></tr>
+                        <tr><td>VLAN 10</td><td>bail DHCP / serveurs / Internet</td><td class="ok">.85/26 – serveurs OK – Internet bloqué</td></tr>
+                        <tr><td>VLAN 150</td><td>bail / DNS / Internet / serveurs</td><td class="ok">.146/27 – DNS et Internet OK – serveurs bloqués</td></tr>
+                        <tr><td>VLAN 200</td><td>bail / site / Internet</td><td class="ok">.162/28 – site joignable – Internet bloqué</td></tr>
+                    </table>
+                </div>
+                <div class="figs">
+                    <figure><img src="assets/images/gsb13/m5-routeur-ok.jpg" alt="Règles de filtrage, NAT et DHCP de REZOLAB" loading="lazy"><figcaption>REZOLAB : filtrage, NAT et plages DHCP par VLAN.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m5-iptables-compteurs.jpg" alt="Compteurs iptables" loading="lazy"><figcaption>Les compteurs iptables prouvent les blocages.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m5-vlan10-tests.jpg" alt="Tests depuis le VLAN 10" loading="lazy"><figcaption>VLAN 10 : serveurs True, Internet False.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m5-vlan200-internet-bloque.jpg" alt="Tests depuis le VLAN 200" loading="lazy"><figcaption>VLAN 200 : Internet False, site gestfrais True.</figcaption></figure>
+                </div>
+                <p class="note">Panne résolue : depuis le VLAN 200 le DNS marchait mais pas le site. REZOLAB gardait dans son cache ARP une ancienne adresse MAC pour le serveur Web ; corrigé avec <code>ip neigh flush all</code>.</p>
+            </div>
+
+            <!-- M6 -->
+            <div class="proof-item" id="m6">
+                <h3 class="text-proxmox">6. Serveur intranet WEBVISLAB (mission 6)</h3>
+                <p class="goal"><strong>Objectif :</strong> héberger l'application PHP de gestion des frais des visiteurs (CodeIgniter 4) et sa base, accessible depuis le réseau de l'entreprise.</p>
+                <ol>
+                    <li>VM clonée puis « nettoyée » (nom, IP .40, DHCP/NAT/routage coupés, nouveaux identifiants).</li>
+                    <li>Apache 2.4, PHP 7.4 et MariaDB ; base <code>gsb_frais</code> avec un utilisateur MySQL dédié aux droits limités (l'appli d'origine se connectait en root sans mot de passe).</li>
+                    <li>Accès limité au réseau de l'entreprise, enregistrement DNS <code>webvislab</code>.</li>
+                </ol>
+<pre>apt-get install -y apache2 mariadb-server php libapache2-mod-php php-mysql php-intl php-mbstring
+mysql -e "GRANT SELECT,INSERT,UPDATE,DELETE ON gsb_frais.* TO 'gsbfrais'@'localhost';"
+<span class="c"># /etc/apache2/conf-available/gsb-applifrais.conf</span>
+Alias /GSB-AppliFraisV1.0 /var/www/GSB-AppliFraisV1.0/public
+&lt;Directory /var/www/GSB-AppliFraisV1.0/public&gt;
+    AllowOverride All
+    Require ip 127.0.0.1 ::1 172.18.13.0/24
+&lt;/Directory&gt;</pre>
+                <div class="figs">
+                    <figure><img src="assets/images/gsb13/m6-6-connexion-agest.jpg" alt="Connexion d'un visiteur à l'application" loading="lazy"><figcaption>Depuis un poste du VLAN 10 : connexion d'un visiteur réussie.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/m6-7-vlan150-site-bloque.jpg" alt="Accès refusé depuis le VLAN visiteurs" loading="lazy"><figcaption>Depuis le VLAN visiteurs : le site est bloqué.</figcaption></figure>
+                </div>
+            </div>
+
+            <!-- S6 -->
+            <div class="proof-item green" id="s6">
+                <h3 class="text-accent">7. Séquence 6 : Apache, OpenSSL et HTTPS</h3>
+                <p class="goal"><strong>Objectif :</strong> trois TP sur WEBVISLAB : hôtes virtuels et directives Apache, chiffrement avec OpenSSL, passage de l'application en HTTPS.</p>
+
+                <h4>Hôtes virtuels et directives Apache</h4>
+                <p>Un seul serveur, une seule IP, plusieurs sites : Apache choisit le site selon l'en-tête <code>Host:</code>. Directives testées : <code>-Indexes</code> (403), <code>Redirect</code> (302), <code>Require ip</code>, authentification Basic (401 sans le bon mot de passe), test de charge <code>ab</code> (10 000 requêtes, 0 échec).</p>
+<pre>&lt;VirtualHost *:80&gt;
+    ServerName site1.gsb13.local
+    &lt;Directory /var/www/site1.gsb13.local&gt;
+        Options -Indexes
+        AuthType Basic
+        AuthUserFile /etc/apache2/.htpasswd
+        Require valid-user
+    &lt;/Directory&gt;
+&lt;/VirtualHost&gt;</pre>
+                <div class="figs">
+                    <figure><img src="assets/images/gsb13/s6b2-09-directives.jpg" alt="Preuves des directives Apache" loading="lazy"><figcaption>Preuves des directives : codes 403, 302, 401, 200.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/s6b2-15-dns-zone-inverse-ptr.jpg" alt="Zone DNS inverse" loading="lazy"><figcaption>DNS : alias vers le serveur et zone de recherche inversée.</figcaption></figure>
+                </div>
+
+                <h4>OpenSSL : chiffrement et signature</h4>
+                <p>Chiffrement symétrique (DES), asymétrique (RSA) et signature : un fichier envoyé de <code>sio1</code> à <code>sio2</code> reste confidentiel, et la moindre modification fait échouer la vérification.</p>
+<pre>openssl rsautl -encrypt -pubin -inkey sio2.pub -in fichier -out fichier.rsa   <span class="c"># sio1 chiffre pour sio2</span>
+openssl dgst -md5 -sign sio1.key -out fichier.sig fichier                  <span class="c"># sio1 signe</span>
+openssl dgst -md5 -verify sio1.pub -signature fichier.sig fichier          <span class="c"># sio2 vérifie</span></pre>
+                <div class="figs single">
+                    <figure><img src="assets/images/gsb13/s6b2-12-openssl-echange-sio1-sio2.jpg" alt="Échange chiffré et signé entre sio1 et sio2" loading="lazy"><figcaption>Échange sio1 → sio2 : confidentialité, signature, intégrité.</figcaption></figure>
+                </div>
+
+                <h4>HTTPS avec une autorité de certification interne</h4>
+                <ol>
+                    <li>Création de l'AC « AC GSB13 » et d'un certificat serveur signé (noms webvislab, gestfrais, IP).</li>
+                    <li>Hôte virtuel sur le port 443, TLS 1.2 / 1.3 uniquement, redirection automatique du HTTP vers le HTTPS.</li>
+                    <li>AC publiée dans l'Active Directory : tous les postes du domaine lui font confiance par GPO.</li>
+                </ol>
+<pre>openssl x509 -req -in webvislab.csr -CA ca-gsb13.crt -CAkey ca-gsb13.key -days 825 -extfile san.ext -out webvislab.crt
+SSLProtocol -all +TLSv1.2 +TLSv1.3
+certutil -dspublish -f ca-gsb13.crt RootCA    <span class="c"># sur le contrôleur de domaine</span></pre>
+                <div class="figs">
+                    <figure><img src="assets/images/gsb13/s6b2-4-client-ac-recue-gpo.jpg" alt="AC reçue par GPO sur le poste client" loading="lazy"><figcaption>Le poste a reçu l'AC GSB13 par GPO.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/s6b2-5-client-https-gestfrais.jpg" alt="Application en HTTPS sans alerte" loading="lazy"><figcaption>L'application en HTTPS : cadenas, aucune alerte.</figcaption></figure>
+                    <figure><img src="assets/images/gsb13/s6b2-17-phpmyadmin-client-https.jpg" alt="phpMyAdmin en HTTPS depuis le VLAN 10" loading="lazy"><figcaption>phpMyAdmin, réservé au VLAN 10, en HTTPS.</figcaption></figure>
+                </div>
+            </div>
+
+            <!-- Bilan -->
+            <div class="proof-item blue" id="bilan">
+                <h3 class="text-windows">8. Bilan et difficultés</h3>
+                <p>Domaine à deux contrôleurs répliqués, 4 VLAN filtrés par un routeur Linux, serveur intranet en HTTPS signé par une AC interne diffusée par GPO : <strong>tous les tests prévus sont validés</strong>.</p>
+                <div class="table-wrap">
+                    <table>
+                        <tr><th>Problème</th><th>Cause</th><th>Solution</th></tr>
+                        <tr><td>Promotion du 2<sup>e</sup> DC refusée</td><td>VM clonée → même SID</td><td><code>sysprep /generalize</code></td></tr>
+                        <tr><td>Adresses en double</td><td>deux serveurs DHCP</td><td>DHCP coupé sur la VM en trop</td></tr>
+                        <tr><td>Réplication AD en erreur</td><td>carte du DC sur le mauvais VLAN</td><td>carte corrigée, <code>repadmin /syncall</code></td></tr>
+                        <tr><td>Site injoignable depuis un VLAN</td><td>cache ARP périmé sur le routeur</td><td><code>ip neigh flush all</code></td></tr>
+                        <tr><td>Saisie dans la console vSphere</td><td>clavier AZERTY, Maj non transmise</td><td>scripts transférés puis vérifiés par somme de contrôle</td></tr>
+                    </table>
+                </div>
+                <h4>Pistes d'amélioration</h4>
+                <ul>
+                    <li>Migrer le serveur Web en Debian 12 et hacher les mots de passe de l'application.</li>
+                    <li>Placer l'autorité de certification sur une machine dédiée (AD CS) plutôt que sur le serveur Web.</li>
+                    <li>Répartir les deux contrôleurs sur deux hôtes ESXi et sauvegarder les VM.</li>
+                </ul>
+                <div class="doc-buttons">
+                    <a href="assets/GSB13-Compte-rendu.pdf" target="_blank" class="btn-primary"><i class="fas fa-file-pdf"></i> Télécharger le compte rendu complet (PDF)</a>
+                    <a href="index.html#projects" class="btn-secondary"><i class="fas fa-arrow-left"></i> Retour aux projets</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Romain Guil. Portfolio BTS SIO SISR.</p>
+            <ul class="footer-links">
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/RomainGUIL" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="js/lightbox.js"></script>
+</body>
+</html>

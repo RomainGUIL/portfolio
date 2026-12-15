@@ -4,87 +4,178 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Romain Guil | Portfolio BTS SIO SISR</title>
-    <meta name="description" content="Portfolio de Romain Guil, étudiant en BTS SIO option SISR. Passionné par l'administration système, les réseaux et la cybersécurité.">
+    <meta name="description" content="Portfolio de Romain Guil, étudiant en BTS SIO option SISR : virtualisation Proxmox et vSphere, Active Directory, réseaux segmentés, services Web sécurisés et automatisation.">
+    <meta name="theme-color" content="#E57000">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Romain Guil | Administrateur systèmes & réseaux (BTS SIO SISR)">
+    <meta property="og:description" content="Projets documentés : datacenter Proxmox en haute disponibilité, infrastructure AD / VLAN / HTTPS, bot d'administration Proxmox, applications web de révision.">
+    <meta property="og:url" content="https://romainguil.github.io/portfolio/">
+    <meta property="og:image" content="https://romainguil.github.io/portfolio/assets/images/proxmox-dashboard.png">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
-    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <a href="#projects" class="skip-link">Aller aux projets</a>
+
     <nav class="navbar" id="navbar">
         <div class="nav-content">
             <a href="#home" class="logo">RG<span>.</span></a>
             <ul class="nav-links">
-                <li><a href="#about">À propos</a></li>
-                <li><a href="#skills">Compétences</a></li>
                 <li><a href="#projects">Projets</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#about">Parcours</a></li>
                 <li><a href="#veille">Veille Tech</a></li>
                 <li><a href="#contact" class="btn-primary-sm">Contact</a></li>
             </ul>
-            <div class="hamburger">
+            <button class="hamburger" aria-label="Ouvrir le menu" aria-expanded="false">
                 <i class="fas fa-bars"></i>
-            </div>
+            </button>
         </div>
     </nav>
 
-    <header id="home" class="container">
-        <div class="page-header">
-            <h1>Romain <span>Guil</span></h1>
-            <h2>Administrateur Système & Réseau</h2>
-            <p>Étudiant en BTS SIO SISR passionné par l'infrastructure, l'automatisation et la cybersécurité. À la recherche de nouveaux défis techniques.</p>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn-primary">Voir mes projets</a>
-                <a href="assets/CV_Romain_Guil.pdf" target="_blank" class="btn-secondary"><i class="fas fa-file-pdf"></i> Mon CV</a>
-                <a href="assets/Tableau_Synthese_E5.xlsx" download class="btn-secondary"><i class="fas fa-file-excel"></i> Tableau de synthèse E5</a>
+    <header id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <p class="kicker">BTS SIO option SISR · 2<sup>e</sup> année · Quimper</p>
+                <h1>Romain <span>Guil</span></h1>
+                <h2>Futur administrateur systèmes et réseaux</h2>
+                <p class="hero-pitch">Ce que j'aime : monter une infrastructure de A à Z, couper un serveur pour voir si tout tient encore, et noter ce que j'ai fait pour pouvoir le refaire. Ici, vous trouverez mes projets sur <strong>Proxmox</strong>, <strong>vSphere</strong> et <strong>Active Directory</strong>, avec les preuves.</p>
+                <p class="status-pill"><span class="dot"></span> Ouvert aux propositions en systèmes et réseaux</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn-primary"><i class="fas fa-layer-group"></i> Voir mes projets</a>
+                    <a href="assets/CV_Romain_Guil.pdf" target="_blank" class="btn-secondary"><i class="fas fa-file-pdf"></i> Mon CV</a>
+                    <a href="assets/Tableau_Synthese_E5.xlsx" download class="btn-secondary"><i class="fas fa-file-excel"></i> Tableau de synthèse E5</a>
+                </div>
             </div>
+
+            <div class="terminal" aria-label="Résumé de profil sous forme de terminal">
+                <div class="terminal-bar"><span></span><span></span><span></span><em>romain@sio: ~</em></div>
+                <pre class="terminal-body"><span class="p">romain@sio:~$</span> whoami
+Romain Guil, étudiant BTS SIO SISR
+<span class="p">romain@sio:~$</span> ls projets/
+<a href="projet-b8.html">datacenter-b8/</a>  <a href="projet-gsb13.html">infra-gsb13/</a>
+<a href="projet-bot.html">bot-proxmox/</a>    <a href="projet-revision.html">apps-revision/</a>
+<span class="p">romain@sio:~$</span> cat stack.txt
+Proxmox VE · vSphere · AD DS · Linux
+Nginx · Apache · iptables · Python · JS
+<span class="p">romain@sio:~$</span> <span class="cursor"></span></pre>
+            </div>
+        </div>
+
+        <div class="container">
+            <ul class="stats-strip">
+                <li><b>4</b><span>projets documentés avec preuves</span></li>
+                <li><b>3</b><span>nœuds Proxmox en haute disponibilité</span></li>
+                <li><b>2</b><span>applications web en ligne</span></li>
+                <li><b>C1</b><span>niveau d'anglais</span></li>
+            </ul>
         </div>
     </header>
 
-    <section id="about" class="section">
+    <section id="projects" class="section">
         <div class="container">
-            <h2 class="section-title">À propos de <span>moi</span></h2>
-            <div class="about-grid">
-                <div class="about-text card proxmox-card">
-                    <h3>Mon Profil</h3>
-                    <p>Bonjour et bienvenue sur mon portfolio ! Je m’appelle <strong>Romain Guil</strong>, passionné par l’informatique et les technologies depuis mon plus jeune âge.</p>
-                    <p>Actuellement en deuxième année de <strong>BTS SIO</strong> (Services Informatiques aux Organisations), option <strong>SISR</strong> (Solutions d’Infrastructure, Systèmes et Réseaux), j'ai pour ambition de poursuivre mes études vers une licence professionnelle dans le domaine des réseaux et de la cybersécurité.</p>
-                    
-                    <h3 style="margin-top: 1.5rem;">Mon Parcours</h3>
-                    <p>Issu d’un <strong>Bac Pro RISC</strong> (Réseaux Informatiques et Systèmes Communicants), j’ai consolidé les bases techniques du matériel et des infrastructures. Après un passage par un <strong>BUT Réseaux & Télécoms</strong>, j’ai fait le choix de me réorienter vers le BTS SIO, un cursus plus appliqué qui correspond parfaitement à mon profil de terrain et à ma volonté d'apprendre par la pratique.</p>
-                </div>
-                
-                <div class="about-interests card windows-card">
-                    <h3>Mes centres d'intérêt</h3>
-                    <ul class="interest-list">
-                        <li>
-                            <div class="icon"><i class="fas fa-server"></i></div>
-                            <div>
-                                <h4>Homelab & Infrastructure</h4>
-                                <p>J’aime concevoir, expérimenter et administrer des maquettes et des environnements réseau chez moi.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon"><i class="fas fa-gamepad"></i></div>
-                            <div>
-                                <h4>Jeux vidéo & Hardware</h4>
-                                <p>Joueur régulier, cet univers a très tôt stimulé ma curiosité pour l'optimisation et la gestion des serveurs.</p>
-                            </div>
-                        </li>
-                        <li>
-                            <div class="icon"><i class="fas fa-dumbbell"></i></div>
-                            <div>
-                                <h4>Sport</h4>
-                                <p>Salle de musculation et escalade. Des pratiques qui m'apportent détermination et rigueur.</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
+            <p class="section-kicker">01 / Réalisations</p>
+            <h2 class="section-title">Mes <span>Réalisations</span></h2>
+            <p class="section-intro">Pour chaque projet, il y a une page avec ce que j'ai fait, les commandes et les captures, et parfois ce qui a coincé. Les images s'agrandissent au clic.</p>
+
+            <div class="projects-grid">
+                <article class="project-card proxmox-card">
+                    <a href="projet-b8.html" class="project-thumb" aria-hidden="true" tabindex="-1">
+                        <img src="assets/images/proxmox-dashboard.png" alt="" loading="lazy">
+                    </a>
+                    <div class="project-content">
+                        <span class="badge proxmox">Stage · Projet majeur</span>
+                        <h3>Datacenter Pédagogique B8</h3>
+                        <p class="role">Mon rôle : la partie système (« Spécialiste 1 »)</p>
+                        <p>Pendant mon stage au lycée Chaptal, on a reconstruit l'infrastructure de la salle B8 comme si c'était la DSI d'une entreprise.</p>
+                        <p>De mon côté, j'ai monté un cluster de 3 serveurs Proxmox qui relance les VM ailleurs si un serveur tombe. J'ai aussi installé l'Active Directory, une autorité de certification pour passer les services en HTTPS, et Authentik pour se connecter une seule fois à tout. J'ai terminé par la supervision (Prometheus, Grafana) et les sauvegardes avec Proxmox Backup Server.</p>
+                        <div class="results">
+                            <p class="results-title"><i class="fas fa-vial"></i> Ce que j'ai vérifié</p>
+                            <ul>
+                                <li>Pi-hole : doubleclick.net renvoie 0.0.0.0, la publicité est bloquée.</li>
+                                <li>Connexion à Proxmox par SSO Authentik (OpenID).</li>
+                                <li>Dossiers utilisateurs redirigés sur le NAS par GPO.</li>
+                            </ul>
+                        </div>
+                        <ul class="tech-tags"><li>Proxmox</li><li>TrueNAS</li><li>AD DS</li><li>Nginx</li><li>Grafana</li></ul>
+                        <div class="project-actions">
+                            <a href="projet-b8.html" class="btn-primary btn-sm"><i class="fas fa-search"></i> Détails et preuves</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card windows-card">
+                    <a href="projet-gsb13.html" class="project-thumb" aria-hidden="true" tabindex="-1">
+                        <img src="assets/images/gsb13/s6b2-5-client-https-gestfrais.jpg" alt="" loading="lazy">
+                    </a>
+                    <div class="project-content">
+                        <span class="badge windows">Formation · Missions GSB</span>
+                        <h3>Infrastructure GSB13 : du domaine AD au Web sécurisé</h3>
+                        <p class="role">Le fil rouge de la 2<sup>e</sup> année, sur VMware vSphere</p>
+                        <p>Mission par mission, j'ai construit le réseau de GSB, un laboratoire pharmaceutique fictif. J'ai monté deux contrôleurs de domaine qui se répliquent et découpé le réseau en 4 VLAN derrière un routeur Debian (DHCP, NAT, iptables). Pour finir, j'ai passé l'application de gestion des frais en HTTPS avec une autorité de certification interne.</p>
+                        <p>Ce qui a coincé : mon 2<sup>e</sup> contrôleur refusait de se promouvoir. C'était un clone du premier, avec le même SID, et il a fallu le repasser à sysprep. Le clone avait aussi gardé un serveur DHCP actif, en double sur le réseau.</p>
+                        <div class="results">
+                            <p class="results-title"><i class="fas fa-vial"></i> Ce que j'ai vérifié</p>
+                            <ul>
+                                <li>LABANNU1 éteint : la session d'un poste s'ouvre quand même, validée par LABANNU2.</li>
+                                <li>VLAN visiteurs : DNS et Internet OK, serveurs bloqués (compteurs iptables à l'appui).</li>
+                                <li>Test de charge Apache : 10 000 requêtes, 0 échec.</li>
+                                <li>Application de gestion des frais accessible en HTTPS depuis un poste client.</li>
+                            </ul>
+                        </div>
+                        <ul class="tech-tags"><li>vSphere</li><li>AD DS</li><li>VLAN</li><li>iptables</li><li>Apache</li><li>OpenSSL</li></ul>
+                        <div class="project-actions">
+                            <a href="projet-gsb13.html" class="btn-primary btn-sm"><i class="fas fa-search"></i> Compte rendu et preuves</a>
+                            <a href="assets/GSB13-Compte-rendu.pdf" target="_blank" class="btn-secondary btn-sm"><i class="fas fa-file-pdf"></i> PDF</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card primary-card">
+                    <a href="projet-bot.html" class="project-thumb" aria-hidden="true" tabindex="-1">
+                        <img src="assets/images/bot-dashboard.PNG" alt="" loading="lazy">
+                    </a>
+                    <div class="project-content">
+                        <span class="badge windows">Projet personnel · DevOps</span>
+                        <h3>Bot Discord d'Administration Proxmox</h3>
+                        <p class="role">Projet personnel en Python</p>
+                        <p>Un bot Discord branché sur l'API Proxmox : il affiche l'état du cluster et des VM, et lance des commandes dans les machines, par SSH pour les conteneurs et par l'agent QEMU pour les VM.</p>
+                        <p>Comme il donne la main sur des serveurs, j'ai ajouté un code PIN et des droits par VM. Pour le mettre à jour, il suffit de taper <code>!update</code> : il récupère le code sur GitHub et redémarre tout seul.</p>
+                        <ul class="tech-tags"><li>Python</li><li>API Proxmox</li><li>SSH</li><li>Git</li></ul>
+                        <div class="project-actions">
+                            <a href="projet-bot.html" class="btn-primary btn-sm"><i class="fas fa-search"></i> Détails et preuves</a>
+                            <a href="https://github.com/RomainGUIL/Proxmoxbot" target="_blank" rel="noopener" class="btn-secondary btn-sm"><i class="fab fa-github"></i> Code</a>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="project-card roadmap-card">
+                    <a href="projet-revision.html" class="project-thumb" aria-hidden="true" tabindex="-1">
+                        <img src="assets/images/revision/bts-sio-accueil.jpg" alt="" loading="lazy">
+                    </a>
+                    <div class="project-content">
+                        <span class="badge green">Projet personnel · Web</span>
+                        <h3>Applications de révision BTS SIO et Brevet</h3>
+                        <p class="role">Projet personnel : du code à la mise en ligne</p>
+                        <p>Deux applis de révision que j'ai codées en JavaScript, sans framework et sans compte à créer : une pour le BTS SIO, une pour le brevet.</p>
+                        <p>Celle du BTS contient 570 questions corrigées, 220 notions, des flashcards, des études de cas et un examen blanc. Il y a aussi un quiz chronométré à plusieurs pour jouer en classe, et elle marche hors ligne.</p>
+                        <ul class="tech-tags"><li>JavaScript</li><li>PWA</li><li>GitHub Pages</li><li>Supabase</li></ul>
+                        <div class="project-actions">
+                            <a href="projet-revision.html" class="btn-primary btn-sm"><i class="fas fa-search"></i> Détails</a>
+                            <a href="https://romainguil.github.io/revision-bts-sio/" target="_blank" rel="noopener" class="btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> Appli BTS SIO</a>
+                            <a href="https://romainguil.github.io/revision-brevet/" target="_blank" rel="noopener" class="btn-secondary btn-sm"><i class="fas fa-external-link-alt"></i> Appli Brevet</a>
+                        </div>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
     <section id="skills" class="section bg-alt">
         <div class="container">
+            <p class="section-kicker">02 / Compétences</p>
             <h2 class="section-title">Mes <span>Compétences</span></h2>
             <div class="skills-grid">
                 <div class="card proxmox-card">
@@ -94,6 +185,7 @@
                         <li>Cluster Proxmox VE (HA, Live Migration)</li>
                         <li>Stockage partagé NAS (TrueNAS, ZFS)</li>
                         <li>Sauvegarde et PRA (Proxmox Backup Server)</li>
+                        <li>VMware vSphere / ESXi (maquette d'entreprise GSB)</li>
                     </ul>
                 </div>
                 <div class="card windows-card">
@@ -101,6 +193,7 @@
                     <h3>Systèmes Windows & Linux</h3>
                     <ul>
                         <li>Administration Active Directory (AD DS, GPO)</li>
+                        <li>Tolérance de panne AD / DNS (contrôleurs répliqués)</li>
                         <li>Déploiement d'images système (FOG Project)</li>
                         <li>Sécurité PKI (AD CS) et certificats</li>
                     </ul>
@@ -110,6 +203,8 @@
                     <h3>Services & Sécurité</h3>
                     <ul>
                         <li>Services DNS, DHCP</li>
+                        <li>VLAN, routage et filtrage Linux (iptables, NAT)</li>
+                        <li>Serveur Web Apache, HTTPS & OpenSSL</li>
                         <li>Reverse Proxy (Nginx) & Load Balancing Web</li>
                         <li>Portail SSO (Authentik) & Télétravail (Guacamole)</li>
                     </ul>
@@ -121,10 +216,38 @@
                         <li>Stack Prometheus & Grafana</li>
                         <li>Gestion de parc ITIL (GLPI)</li>
                         <li>Automatisation & Intégration API (Bot Proxmox)</li>
+                        <li>Applications web JavaScript (PWA, GitHub Pages)</li>
                     </ul>
                 </div>
             </div>
-            
+
+            <div class="e5-block">
+                <h3><i class="fas fa-clipboard-check"></i> Compétences du BTS SIO : où je les ai mises en œuvre</h3>
+                <p>Correspond au <a href="assets/Tableau_Synthese_E5.xlsx" download>tableau de synthèse E5</a>. Chaque ligne renvoie aux preuves.</p>
+                <div class="table-scroll">
+                    <table class="e5-matrix">
+                        <thead>
+                            <tr>
+                                <th scope="col">Réalisation</th>
+                                <th scope="col">Gérer le patrimoine informatique</th>
+                                <th scope="col">Répondre aux incidents et demandes</th>
+                                <th scope="col">Développer la présence en ligne</th>
+                                <th scope="col">Travailler en mode projet</th>
+                                <th scope="col">Mettre à disposition un service</th>
+                                <th scope="col">Organiser son développement pro.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><th scope="row"><a href="projet-b8.html">Datacenter B8 (stage)</a></th><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                            <tr><th scope="row"><a href="projet-gsb13.html">Infrastructure GSB13</a></th><td>✓</td><td>✓</td><td></td><td></td><td>✓</td><td></td></tr>
+                            <tr><th scope="row"><a href="projet-bot.html">Bot Discord Proxmox</a></th><td>✓</td><td>✓</td><td></td><td>✓</td><td>✓</td><td>✓</td></tr>
+                            <tr><th scope="row"><a href="projet-revision.html">Applications de révision</a></th><td></td><td></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                            <tr><th scope="row"><a href="veille.html">Veille technologique</a></th><td></td><td></td><td></td><td>✓</td><td></td><td>✓</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
             <div class="soft-skills">
                 <h3>Savoir-être professionnels</h3>
                 <div class="tags">
@@ -138,63 +261,59 @@
         </div>
     </section>
 
-    <section id="projects" class="section">
+    <section id="about" class="section">
         <div class="container">
-            <h2 class="section-title">Mes <span>Réalisations</span></h2>
-            
-            <div class="project-showcase card proxmox-card">
-                <div class="project-header">
-                    <span class="badge proxmox">Projet Majeur</span>
-                    <h3>Datacenter Pédagogique B8</h3>
-                    <p class="role">Rôle : Spécialiste 1 (Administrateur Système / SysAdmin)</p>
+            <p class="section-kicker">03 / Parcours</p>
+            <h2 class="section-title">Mon <span>Parcours</span></h2>
+            <div class="about-grid">
+                <div class="about-text card proxmox-card">
+                    <h3>Mon Profil</h3>
+                    <p>Je suis en 2<sup>e</sup> année de <strong>BTS SIO option SISR</strong> à Quimper. Mon parcours n'a pas été tout droit : après un bac pro réseaux, j'ai commencé un BUT Réseaux &amp; Télécoms, puis je l'ai quitté pour une formation plus pratique.</p>
+                    <p>Le BTS m'a donné ce que je cherchais : des serveurs à installer, des pannes à comprendre, du concret. La suite, c'est une licence pro en réseaux et cybersécurité.</p>
+
+                    <ol class="path">
+                        <li><span class="path-step">Bac Pro RISC</span><p>Les bases : câblage, matériel, premiers réseaux.</p></li>
+                        <li><span class="path-step">BUT Réseaux & Télécoms</span><p>Trop théorique pour moi, je me suis réorienté.</p></li>
+                        <li><span class="path-step">BTS SIO option SISR</span><p>Enfin de la pratique, et c'est là que tout a pris sens.</p></li>
+                        <li><span class="path-step">Stage : datacenter B8 <em>25/05 – 27/06/2026</em></span><p>La partie système d'une DSI simulée : Proxmox, AD, certificats, supervision.</p></li>
+                        <li><span class="path-step">2<sup>e</sup> année : infrastructure GSB13</span><p>Sur vSphere : AD, VLAN, routeur Linux, site en HTTPS.</p></li>
+                        <li class="next"><span class="path-step">Objectif : licence professionnelle</span><p>Réseaux et cybersécurité.</p></li>
+                    </ol>
                 </div>
-                <div class="project-body">
-                    <p>Projet de stage intensif visant à refondre, sécuriser et moderniser intégralement l'infrastructure informatique d'une salle de TP au Lycée Chaptal, en simulant une DSI d'entreprise structurée.</p>
-                    <div class="project-features">
-                        <h4>Missions principales :</h4>
-                        <ul>
-                            <li><strong>Virtualisation :</strong> Mise en place d'un cluster Proxmox VE à 3 nœuds avec Haute Disponibilité (HA) et Live Migration.</li>
-                            <li><strong>Identité :</strong> Déploiement d'un Active Directory avec gestion centralisée via GPO et redirections de dossiers.</li>
-                            <li><strong>Sécurité & Accès :</strong> Création d'une PKI interne, Reverse Proxy Nginx en HTTPS, Portail SSO (Authentik) et passerelle de télétravail sécurisée (Apache Guacamole).</li>
-                            <li><strong>Supervision & PRA :</strong> Stack Prometheus/Grafana pour le monitoring temps réel et Proxmox Backup Server pour la sauvegarde incrémentale.</li>
-                        </ul>
-                        <div style="margin-top: 1.5rem;">
-                            <a href="projet-b8.html" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;"><i class="fas fa-search"></i> Voir les détails et preuves (E5)</a>
-                        </div>
-                    </div>
+
+                <div class="about-interests card windows-card">
+                    <h3>Mes centres d'intérêt</h3>
+                    <ul class="interest-list">
+                        <li>
+                            <div class="icon"><i class="fas fa-server"></i></div>
+                            <div>
+                                <h4>Homelab & Infrastructure</h4>
+                                <p>Je monte des maquettes chez moi pour tester des services et des configurations.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon"><i class="fas fa-gamepad"></i></div>
+                            <div>
+                                <h4>Jeux vidéo & Hardware</h4>
+                                <p>Je joue régulièrement, et c'est en partie ce qui m'a amené à m'intéresser au matériel et aux serveurs.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <div class="icon"><i class="fas fa-dumbbell"></i></div>
+                            <div>
+                                <h4>Sport</h4>
+                                <p>Musculation et escalade.</p>
+                            </div>
+                        </li>
+                    </ul>
                 </div>
             </div>
-
-            <div class="project-showcase card primary-card">
-                <div class="project-header">
-                    <span class="badge windows">Projet Personnel DevOps</span>
-                    <h3>Bot Discord d'Administration Proxmox</h3>
-                    <p class="role">Automatisation & DevOps</p>
-                </div>
-                <div class="project-body">
-                    <p>Déploiement d'un outil complet permettant d'administrer et de superviser un cluster Proxmox à distance, en s'interfaçant directement avec l'API Proxmox.</p>
-                    <div class="project-features">
-                        <h4>Fonctionnalités avancées :</h4>
-                        <ul>
-                            <li><strong>Sécurité stricte :</strong> Système d'authentification par code PIN Master et délégations de permissions granulaires par machine virtuelle (VM/LXC).</li>
-                            <li><strong>Exécution de commandes :</strong> Bridge SSH et QEMU Guest Agent pour exécuter des scripts shell de manière asynchrone directement depuis l'outil de supervision.</li>
-                            <li><strong>Gestion des fichiers :</strong> Mécanismes SFTP complexes permettant l'upload et le téléchargement de fichiers entre l'interface, le NAS et les conteneurs LXC (via montages virtuels automatisés).</li>
-                            <li><strong>Haute-Disponibilité & CI/CD :</strong> Intégration aux fonctions de HA Proxmox et commande de mise à jour automatique récupérant la dernière version depuis GitHub.</li>
-                        </ul>
-                        <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
-                            <a href="projet-bot.html" class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.9rem;"><i class="fas fa-search"></i> Voir les détails et preuves (E5)</a>
-                            <a href="https://github.com/Gigix-commits/Proxmoxbot" target="_blank" class="btn-secondary" style="padding: 0.5rem 1rem; font-size: 0.9rem;"><i class="fab fa-github"></i> Voir le code source sur GitHub</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
         </div>
     </section>
 
     <section id="veille" class="section bg-alt">
         <div class="container">
+            <p class="section-kicker">04 / Veille</p>
             <h2 class="section-title">Veille <span>Technologique</span></h2>
             <div class="card roadmap-card">
                 <div class="veille-content">
@@ -203,9 +322,17 @@
                     </div>
                     <div class="veille-text">
                         <h3>Cyberdéfense et Sécurité de la France</h3>
-                        <p>Dans le cadre de mon BTS SIO, j'effectue une veille technologique active sur les enjeux de cybersécurité à l'échelle nationale. Je surveille les menaces émergentes, les stratégies de cyberdéfense de l'État, et les nouvelles normes de sécurité (ANSSI, NIS2).</p>
-                        <p style="margin-bottom: 1.5rem;">Cette veille nourrit mon ambition de me spécialiser dans la sécurité des infrastructures critiques.</p>
-                        <a href="https://app.flus.fr/collections/1854298443196654360" target="_blank" class="btn-primary"><i class="fas fa-external-link-alt"></i> Consulter mon flux Flus</a>
+                        <p>Je suis la façon dont la France se défend contre les cyberattaques : ce que fait l'État, ce que changent les nouvelles lois, et quelles attaques on voit passer. Je lis surtout les sources officielles (ANSSI, SGDSN, ministère des Armées) et je range tout dans Flus.</p>
+                        <ul class="veille-highlights">
+                            <li><b>Janv. 2026</b> Stratégie nationale de cybersécurité 2026-2030 : 5 piliers, priorité aux talents.</li>
+                            <li><b>Mars 2026</b> Panorama ANSSI : 1 366 incidents en 2025, l'éducation premier secteur touché.</li>
+                            <li><b>Été 2026</b> 99 violations de données signalées à l'ANSSI dans les systèmes de l'État.</li>
+                            <li><b>Déc. 2026</b> NIS2 : accord en commission mixte paritaire sur la loi Résilience.</li>
+                        </ul>
+                        <div class="project-actions">
+                            <a href="veille.html" class="btn-primary"><i class="fas fa-book-open"></i> Lire ma synthèse de veille</a>
+                            <a href="https://app.flus.fr/collections/1854298443196654360" target="_blank" rel="noopener" class="btn-secondary"><i class="fas fa-rss"></i> Ma collection Flus</a>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -214,40 +341,40 @@
 
     <section id="contact" class="section">
         <div class="container">
+            <p class="section-kicker">05 / Contact</p>
             <h2 class="section-title">Me <span>Contacter</span></h2>
             <div class="contact-grid">
                 <div class="contact-info card proxmox-card">
-                    <h3>Discutons de mon profil</h3>
-                    <p>À la recherche d'opportunités dans l'administration système et réseaux ou pour échanger sur mes projets.</p>
+                    <h3>Me contacter</h3>
+                    <p>Une question sur un projet ou une proposition ? Écrivez-moi.</p>
                     <ul class="contact-list">
                         <li>
                             <i class="fas fa-envelope"></i>
                             <a href="mailto:romainguilfr@gmail.com">romainguilfr@gmail.com</a>
                         </li>
                         <li>
-                            <i class="fas fa-phone"></i>
-                            <a href="tel:0769845005">07 69 84 50 05</a>
-                        </li>
-                        <li>
                             <i class="fas fa-map-marker-alt"></i>
-                            <span>17 rue Jules Vallès, Quimper</span>
+                            <span>Quimper (Finistère)</span>
                         </li>
                     </ul>
                     <div class="social-links">
-                        <a href="#" title="LinkedIn" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="https://github.com/Gigix-commits" target="_blank" title="GitHub" class="social-btn"><i class="fab fa-github"></i></a>
+                        <a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn" class="social-btn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://github.com/RomainGUIL/portfolio" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub" class="social-btn"><i class="fab fa-github"></i></a>
                     </div>
                 </div>
-                
+
                 <div class="contact-form card windows-card">
                     <form action="https://formspree.io/f/mwlkqvzq" method="POST">
                         <div class="form-group">
-                            <input type="text" name="name" id="name" placeholder="Votre nom" required>
+                            <label for="name" class="sr-only">Votre nom</label>
+                            <input type="text" name="name" id="name" placeholder="Votre nom" autocomplete="name" required>
                         </div>
                         <div class="form-group">
-                            <input type="email" name="email" id="email" placeholder="Votre email" required>
+                            <label for="email" class="sr-only">Votre email</label>
+                            <input type="email" name="email" id="email" placeholder="Votre email" autocomplete="email" required>
                         </div>
                         <div class="form-group">
+                            <label for="message" class="sr-only">Votre message</label>
                             <textarea name="message" id="message" rows="5" placeholder="Votre message" required></textarea>
                         </div>
                         <button type="submit" class="btn-primary w-100">Envoyer le message</button>
@@ -258,8 +385,13 @@
     </section>
 
     <footer>
-        <div class="container">
+        <div class="container footer-inner">
             <p>&copy; 2026 Romain Guil. Portfolio BTS SIO SISR.</p>
+            <ul class="footer-links">
+                <li><a href="assets/CV_Romain_Guil.pdf" target="_blank">CV</a></li>
+                <li><a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/RomainGUIL" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
         </div>
     </footer>
 

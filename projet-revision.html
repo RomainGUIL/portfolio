@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applications de révision BTS SIO et Brevet | Romain Guil</title>
+    <meta name="description" content="Deux applications web de révision (BTS SIO et brevet) en JavaScript, hébergées sur GitHub Pages : flashcards, études de cas, quiz multijoueur, mode hors ligne.">
+    <meta name="theme-color" content="#E57000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .proof-grid { display: grid; grid-template-columns: 1fr; gap: 3rem; margin-top: 3rem; }
+        .proof-item { background: #fff; border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); border-top: 4px solid var(--accent-color); min-width: 0; }
+        .proof-item.blue { border-top-color: var(--primary-color); }
+        .proof-item h3 { margin-bottom: 0.4rem; }
+        .proof-item p { color: var(--text-light); margin-bottom: 0.6rem; }
+        .proof-item p strong, .proof-item li strong { color: var(--text-color); }
+        .proof-item ul { list-style: disc; padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; color: var(--text-light); }
+        .proof-item li { margin: 0.25rem 0; }
+        .proof-item img { max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border-color); cursor: zoom-in; transition: transform 0.3s ease; display: block; }
+        .proof-item img:hover { transform: scale(1.02); }
+        .figs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.2rem; margin-top: 1.2rem; }
+        figure { margin: 0; min-width: 0; }
+        figcaption { font-size: 0.85rem; color: var(--text-light); margin-top: 0.4rem; }
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.8rem; margin: 1rem 0; }
+        .stat { background: var(--bg-color); border-radius: 10px; padding: 0.8rem; text-align: center; }
+        .stat b { display: block; font-family: 'Outfit', sans-serif; font-size: 1.5rem; color: var(--text-color); }
+        .stat span { font-size: 0.82rem; color: var(--text-light); }
+        .doc-buttons { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 1.2rem; }
+        .summary-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+        .back-btn { display: inline-block; margin-bottom: 2rem; color: var(--text-light); font-weight: 500; transition: color 0.3s ease; }
+        .back-btn:hover { color: var(--accent-color); }
+        @media (max-width: 768px) {
+            .proof-item { padding: 1.3rem; }
+            .doc-buttons a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">RG<span>.</span></a>
+            <a href="index.html#projects" class="nav-back"><i class="fas fa-th-large"></i> Tous les projets</a>
+        </div>
+    </nav>
+
+    <div class="container section">
+        <a href="index.html#projects" class="back-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
+
+        <div class="page-header" style="margin-top: 0;">
+            <span class="badge" style="background-color: var(--accent-color);">Projet personnel Web</span>
+            <h1 style="margin-top: 1rem;">Applications de <span>révision</span></h1>
+            <p>Deux applications web conçues, développées et mises en ligne : une pour réviser le BTS SIO (options SISR et SLAM), l'autre pour le brevet des collèges. En JavaScript pur, sans framework, hébergées sur GitHub Pages.</p>
+            <div class="summary-tags">
+                <span class="tag">HTML / CSS / JavaScript</span><span class="tag">PWA hors ligne</span><span class="tag">GitHub Pages</span>
+                <span class="tag">Supabase Realtime</span><span class="tag">localStorage</span><span class="tag">Git</span>
+            </div>
+        </div>
+
+        <div class="proof-grid">
+
+            <div class="proof-item">
+                <h3 class="text-accent">1. Révision BTS SIO</h3>
+                <p>Application complète pour préparer les épreuves du BTS SIO : chaque élève choisit son option (SISR ou SLAM) et l'application masque ce qui concerne l'autre. Aucun compte : la progression reste dans le navigateur et s'exporte en JSON.</p>
+                <div class="stats">
+                    <div class="stat"><b>570</b><span>questions corrigées</span></div>
+                    <div class="stat"><b>220</b><span>notions</span></div>
+                    <div class="stat"><b>62</b><span>schémas</span></div>
+                    <div class="stat"><b>305</b><span>vidéos de cours</span></div>
+                    <div class="stat"><b>42</b><span>annales PDF</span></div>
+                </div>
+                <ul>
+                    <li><strong>Mémoriser :</strong> flashcards avec répétition espacée (algorithme FSRS) et carnet d'erreurs.</li>
+                    <li><strong>S'entraîner :</strong> études de cas tirées de vrais sujets (E7, E4…), examen blanc chronométré, notation par mots-clés puis correction.</li>
+                    <li><strong>Jouer en classe :</strong> quiz chrono façon Kahoot, seul ou à plusieurs avec un code de partie (Supabase Realtime) ; l'animateur peut jouer ou seulement animer.</li>
+                    <li><strong>Pratiquer :</strong> exercices réseau, SQL et Python, TP SISR/SLAM, préparation des oraux E5/E6 (simulateur et duel à deux).</li>
+                    <li><strong>Hors ligne :</strong> application installable (PWA, service worker), PDF et audios conservables sur l'appareil.</li>
+                </ul>
+                <div class="figs">
+                    <figure><img src="assets/images/revision/bts-sio-accueil.jpg" alt="Tableau de bord de l'application Révision BTS SIO" loading="lazy"><figcaption>Tableau de bord : objectif du jour, défis, choix de l'option.</figcaption></figure>
+                    <figure><img src="assets/images/revision/bts-sio-etude-de-cas.jpg" alt="Étude de cas aléatoire" loading="lazy"><figcaption>Étude de cas tirée des vrais sujets d'examen.</figcaption></figure>
+                    <figure><img src="assets/images/revision/bts-sio-quiz-chrono.jpg" alt="Quiz chrono multijoueur" loading="lazy"><figcaption>Quiz chrono, seul ou à plusieurs.</figcaption></figure>
+                </div>
+                <div class="doc-buttons">
+                    <a href="https://romainguil.github.io/revision-bts-sio/" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-external-link-alt"></i> Ouvrir l'application</a>
+                    <a href="https://github.com/RomainGUIL/revision-bts-sio" target="_blank" rel="noopener" class="btn-secondary"><i class="fab fa-github"></i> Code source</a>
+                </div>
+            </div>
+
+            <div class="proof-item blue">
+                <h3 style="color: var(--primary-color);">2. Révision Brevet (adaptation)</h3>
+                <p>Le même moteur, réutilisé et adapté pour les élèves de 3<sup>e</sup> (couleurs bleues pour bien différencier les deux applications) : sujets 2026 corrigés, flashcards, brevet blanc, exercices de maths et de français générés à l'infini, carte de France, dictées audio, simulateur de note.</p>
+                <ul>
+                    <li><strong>Réutilisation du code :</strong> une même base adaptée à un autre public et à d'autres contenus.</li>
+                    <li><strong>Contenus vérifiés :</strong> corrections relues avec des corrigés de référence, vidéos de cours sélectionnées une à une.</li>
+                    <li><strong>Respect de la vie privée :</strong> pas de compte, données dans le navigateur, vidéos chargées seulement au clic (lecteur youtube-nocookie).</li>
+                </ul>
+                <div class="figs">
+                    <figure><img src="assets/images/revision/brevet-accueil.jpg" alt="Tableau de bord de l'application Révision Brevet" loading="lazy"><figcaption>Tableau de bord de l'application Brevet.</figcaption></figure>
+                </div>
+                <div class="doc-buttons">
+                    <a href="https://romainguil.github.io/revision-brevet/" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-external-link-alt"></i> Ouvrir l'application</a>
+                    <a href="https://github.com/RomainGUIL/revision-brevet" target="_blank" rel="noopener" class="btn-secondary"><i class="fab fa-github"></i> Code source</a>
+                </div>
+            </div>
+
+            <div class="proof-item">
+                <h3 class="text-accent">3. Ce que ce projet m'a apporté</h3>
+                <ul>
+                    <li><strong>Mettre un service à disposition :</strong> déploiement continu sur GitHub Pages, mises à jour sans perte des données des utilisateurs.</li>
+                    <li><strong>Travailler en mode projet :</strong> liste de fonctionnalités, priorités, tests après chaque ajout, retours d'utilisateurs intégrés.</li>
+                    <li><strong>Sécurité et cadre juridique :</strong> vérification de l'application, mentions légales, données personnelles limitées au strict nécessaire.</li>
+                </ul>
+                <div class="doc-buttons">
+                    <a href="index.html#projects" class="btn-secondary"><i class="fas fa-arrow-left"></i> Retour aux projets</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Romain Guil. Portfolio BTS SIO SISR.</p>
+            <ul class="footer-links">
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/RomainGUIL" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </footer>
+
+    <script src="js/lightbox.js"></script>
+</body>
+</html>

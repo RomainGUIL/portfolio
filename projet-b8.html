@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Preuves : Datacenter Pédagogique B8 | Romain Guil</title>
+    <meta name="theme-color" content="#E57000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -14,12 +16,17 @@
         .proof-item img:hover { transform: scale(1.02); }
         .back-btn { display: inline-block; margin-bottom: 2rem; color: var(--text-light); font-weight: 500; transition: color 0.3s ease; }
         .back-btn:hover { color: var(--proxmox-color); }
+        .test-list { margin: 1rem 0 0 1.2rem; color: var(--text-light); }
+        .test-list li { margin-bottom: 0.5rem; }
+        .test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; align-items: start; }
+        .test-grid img { margin-top: 1rem; }
     </style>
 </head>
 <body>
     <nav class="navbar">
         <div class="nav-content">
             <a href="index.html" class="logo">RG<span>.</span></a>
+            <a href="index.html#projects" class="nav-back"><i class="fas fa-th-large"></i> Tous les projets</a>
         </div>
     </nav>
 
@@ -71,13 +78,45 @@
                 <img src="assets/images/grafa-dashboardwindows.png" alt="Dashboard Grafana">
                 <img src="assets/images/guacamole-1.png" alt="Portail Apache Guacamole" style="margin-top: 1rem;">
             </div>
+
+            <!-- Tests -->
+            <div class="proof-item" style="border-top-color: var(--accent-color);">
+                <h3 class="text-accent">6. Tests et résultats</h3>
+                <p>Ce que j'ai vérifié une fois les services en place, captures à l'appui :</p>
+                <ul class="test-list">
+                    <li><strong>Cluster :</strong> les 3 nœuds Proxmox (proxmoxou, proxmoxou2, proxmoxou3) sont membres du cluster, chacun avec un vote.</li>
+                    <li><strong>Filtrage DNS (Pi-hole) :</strong> google.com est résolu normalement, doubleclick.net renvoie 0.0.0.0, donc la publicité est bloquée.</li>
+                    <li><strong>Redirection des dossiers (GPO) :</strong> les dossiers des utilisateurs se créent sur le partage Utilisateurs$ du NAS.</li>
+                    <li><strong>SSO :</strong> la connexion à Proxmox passe par Authentik (OpenID), et le portail Authentik regroupe tous les services.</li>
+                    <li><strong>Serveur web de secours :</strong> Nginx est configuré pour basculer sur un second serveur web si le premier ne répond plus (directive <code>backup</code>).</li>
+                    <li><strong>Supervision :</strong> Prometheus collecte les hyperviseurs, le TrueNAS et le Windows Server.</li>
+                    <li><strong>Sauvegarde :</strong> sauvegardes des VM 100 et 102 réussies sur Proxmox Backup Server, vérification du datastore OK.</li>
+                </ul>
+                <div class="test-grid">
+                    <img src="assets/images/cluster-info.png" alt="Les 3 nœuds du cluster Proxmox" loading="lazy">
+                    <img src="assets/images/pihole-nslookup.png" alt="nslookup : google.com résolu, doubleclick.net bloqué par Pi-hole" loading="lazy">
+                    <img src="assets/images/redirection.png" alt="Dossiers utilisateurs redirigés sur le partage du NAS" loading="lazy">
+                    <img src="assets/images/proxmox-sso.png" alt="Connexion Proxmox via Authentik (OpenID)" loading="lazy">
+                    <img src="assets/images/authentik-connexion.png" alt="Portail d'applications Authentik" loading="lazy">
+                    <img src="assets/images/upstream.PNG" alt="Upstream Nginx avec serveur web de secours" loading="lazy">
+                    <img src="assets/images/prometheuse.png" alt="Cibles Prometheus" loading="lazy">
+                    <img src="assets/images/backup.png" alt="Tâches Proxmox Backup Server" loading="lazy">
+                </div>
+            </div>
         </div>
     </div>
 
     <footer>
-        <div class="container">
+        <div class="container footer-inner">
             <p>&copy; 2026 Romain Guil. Portfolio BTS SIO SISR.</p>
+            <ul class="footer-links">
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/RomainGUIL" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
         </div>
     </footer>
+
+    <script src="js/lightbox.js"></script>
 </body>
 </html>

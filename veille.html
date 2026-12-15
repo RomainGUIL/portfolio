@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille technologique : cyberdéfense et sécurité de la France | Romain Guil</title>
+    <meta name="description" content="Veille technologique BTS SIO de Romain Guil : cyberdéfense et cybersécurité de la France en 2026 (stratégie nationale, NIS2 / loi Résilience, ANSSI, COMCYBER, Viginum, fuites de données).">
+    <meta name="theme-color" content="#E57000">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .v-block { background: #fff; border-radius: 12px; padding: 2rem; box-shadow: var(--shadow); border-top: 4px solid var(--accent-color); margin-top: 2.5rem; min-width: 0; }
+        .v-block.blue { border-top-color: var(--windows-color); }
+        .v-block.orange { border-top-color: var(--proxmox-color); }
+        .v-block h2 { font-size: 1.5rem; margin-bottom: 0.6rem; }
+        .v-block h2 i { margin-right: 0.4rem; color: var(--proxmox-color); }
+        .v-block > p { color: var(--text-light); margin-bottom: 0.8rem; }
+        .method { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .method div { background: var(--bg-color); border-radius: 10px; padding: 1rem; }
+        .method b { display: block; margin-bottom: 0.3rem; }
+        .method span { color: var(--text-light); font-size: 0.92rem; }
+        .actors { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .actor { border: 1px solid var(--border-color); border-radius: 10px; padding: 1rem 1.1rem; }
+        .actor h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+        .actor p { color: var(--text-light); font-size: 0.92rem; margin: 0; }
+        .actor .who { font-family: var(--mono); font-size: 0.75rem; color: var(--proxmox-color); display: block; margin-bottom: 0.3rem; }
+        .feed { list-style: none; padding: 0; margin: 1.5rem 0 0; position: relative; }
+        .feed::before { content: ''; position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--border-color); }
+        .feed > li { position: relative; padding-left: 2rem; margin-bottom: 1.8rem; }
+        .feed > li::before { content: ''; position: absolute; left: 0; top: 6px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 3px solid var(--proxmox-color); }
+        .feed .date { font-family: var(--mono); font-size: 0.8rem; color: var(--proxmox-color); }
+        .feed .cat { display: inline-block; font-size: 0.72rem; font-weight: 600; padding: 0.1rem 0.5rem; border-radius: 4px; margin-left: 0.4rem; color: #fff; vertical-align: 1px; }
+        .cat.loi { background: var(--windows-color); }
+        .cat.menace { background: #c62828; }
+        .cat.defense { background: #37474f; }
+        .cat.strategie { background: var(--accent-color); }
+        .feed h3 { font-size: 1.1rem; margin: 0.25rem 0 0.4rem; }
+        .feed p { color: var(--text-light); margin-bottom: 0.4rem; }
+        .feed ul { list-style: disc; padding-left: 1.2rem; color: var(--text-light); margin: 0.2rem 0 0.4rem; }
+        .feed li li { margin: 0.15rem 0; }
+        .feed .src { font-size: 0.85rem; }
+        .feed .src a { color: var(--windows-color); }
+        .feed .src a:hover { text-decoration: underline; }
+        .takeaways { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-top: 1rem; }
+        .takeaway { background: var(--bg-color); border-left: 4px solid var(--proxmox-color); border-radius: 8px; padding: 1rem 1.1rem; }
+        .takeaway h3 { font-size: 1.02rem; margin-bottom: 0.35rem; }
+        .takeaway p { color: var(--text-light); font-size: 0.93rem; margin: 0; }
+        .back-btn { display: inline-block; margin-bottom: 2rem; color: var(--text-light); font-weight: 500; }
+        .back-btn:hover { color: var(--proxmox-color); }
+        .summary-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 1rem; }
+        .doc-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; margin-top: 1.5rem; }
+        .note { font-size: 0.85rem; color: var(--text-light); margin-top: 1rem; }
+        @media (max-width: 768px) {
+            .v-block { padding: 1.3rem; }
+            .doc-buttons a { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="index.html" class="logo">RG<span>.</span></a>
+            <a href="index.html#projects" class="nav-back"><i class="fas fa-th-large"></i> Tous les projets</a>
+        </div>
+    </nav>
+
+    <main class="container section">
+        <a href="index.html#veille" class="back-btn"><i class="fas fa-arrow-left"></i> Retour au portfolio</a>
+
+        <header class="page-header" style="margin-top: 0;">
+            <span class="badge" style="background-color: var(--accent-color);">Veille technologique · BTS SIO</span>
+            <h1 style="margin-top: 1rem;">Cyberdéfense et <span>sécurité de la France</span></h1>
+            <p>Qui protège quoi en France, quelles lois arrivent, et quelles attaques on a vues cette année. Mise à jour : décembre 2026.</p>
+            <div class="summary-tags">
+                <span class="tag">ANSSI</span><span class="tag">COMCYBER</span><span class="tag">NIS2 / loi Résilience</span>
+                <span class="tag">Viginum</span><span class="tag">Fuites de données</span><span class="tag">LPM 2024-2030</span>
+            </div>
+            <div class="doc-buttons">
+                <a href="https://app.flus.fr/collections/1854298443196654360" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-rss"></i> Ma collection Flus (32 sources)</a>
+                <a href="#fil" class="btn-secondary"><i class="fas fa-stream"></i> Fil d'actualité 2026</a>
+            </div>
+        </header>
+
+        <!-- Méthode -->
+        <section class="v-block blue" aria-labelledby="t-methode">
+            <h2 id="t-methode"><i class="fas fa-compass"></i>Ma méthode de veille</h2>
+            <p>Pourquoi ce sujet ? Je vise une licence pro en réseaux et cybersécurité. Un administrateur réseau doit savoir à qui signaler un incident, quelles règles s'appliquent à son entreprise, et quelles attaques tournent en ce moment.</p>
+            <div class="method">
+                <div><b><i class="fas fa-rss"></i> Outil</b><span>Flus, où je range les articles dans une collection publique.</span></div>
+                <div><b><i class="fas fa-landmark"></i> Sources</b><span>D'abord les sites officiels (ANSSI, SGDSN, ministère des Armées, Vie publique, Cybermalveillance), puis la presse spécialisée comme Next.</span></div>
+                <div><b><i class="fas fa-filter"></i> Tri</b><span>Je garde ce qui change quelque chose pour un SI ou pour la défense du pays. Quand un chiffre m'étonne, je cherche une deuxième source.</span></div>
+                <div><b><i class="fas fa-sync"></i> Rythme</b><span>Quand je trouve un article intéressant, je l'ajoute à Flus. Je mets cette page à jour en même temps.</span></div>
+            </div>
+        </section>
+
+        <!-- Acteurs -->
+        <section class="v-block orange" aria-labelledby="t-acteurs">
+            <h2 id="t-acteurs"><i class="fas fa-sitemap"></i>Qui fait quoi en France ?</h2>
+            <p>En France, on sépare la défense des systèmes, qui est civile, et l'action militaire. Au début, c'est ce qui m'a le plus perdu, alors voici qui fait quoi.</p>
+            <div class="actors">
+                <div class="actor"><span class="who">SGDSN · Premier ministre</span><h3>ANSSI</h3><p>Autorité nationale de sécurité des systèmes d'information : prévention, réponse aux incidents (CERT-FR), référentiels et contrôle des opérateurs critiques.</p></div>
+                <div class="actor"><span class="who">Ministère des Armées</span><h3>COMCYBER</h3><p>Commandement de la cyberdéfense : protège les réseaux des armées et conduit les opérations militaires dans le cyberespace (défensives, offensives, d'influence).</p></div>
+                <div class="actor"><span class="who">Ministère de l'Intérieur</span><h3>COMCYBER-MI</h3><p>Lutte contre la cybercriminalité (police, gendarmerie) et rapport annuel sur les atteintes numériques.</p></div>
+                <div class="actor"><span class="who">SGDSN</span><h3>Viginum</h3><p>Détecte et caractérise les ingérences numériques étrangères (désinformation, faux comptes) visant le débat public.</p></div>
+                <div class="actor"><span class="who">GIP public-privé</span><h3>Cybermalveillance.gouv.fr</h3><p>Assistance aux particuliers, entreprises et collectivités victimes, dont le service 17Cyber.</p></div>
+                <div class="actor"><span class="who">Renseignement</span><h3>DGSI / DGSE</h3><p>Contre-espionnage et renseignement extérieur, qui recrutent aussi des profils techniques en cybersécurité.</p></div>
+            </div>
+        </section>
+
+        <!-- Fil d'actualité -->
+        <section class="v-block" id="fil" aria-labelledby="t-fil">
+            <h2 id="t-fil"><i class="fas fa-stream"></i>Fil d'actualité 2026</h2>
+            <p>Les faits marquants de l'année, du plus récent au plus ancien, avec leur source.</p>
+
+            <ol class="feed" reversed>
+                <li>
+                    <span class="date">10 déc. 2026</span><span class="cat loi">Réglementation</span>
+                    <h3>NIS2 : la loi Résilience sur le point d'aboutir</h3>
+                    <p>Le projet de loi « relatif à la résilience des infrastructures critiques et au renforcement de la cybersécurité » transpose trois textes européens : NIS2, la directive REC sur les entités critiques et le volet DORA du secteur financier. Après le Sénat (mars 2025), l'Assemblée l'a adopté le 17 novembre 2026, puis députés et sénateurs se sont accordés en commission mixte paritaire le 10 décembre. Il reste le vote final des deux chambres.</p>
+                    <ul>
+                        <li>La France a plus de deux ans de retard : la date limite européenne était le 17 octobre 2024.</li>
+                        <li>Les entités « essentielles » et « importantes » devront gérer leurs risques cyber et déclarer leurs incidents à l'ANSSI. Sanctions prévues : jusqu'à 10 M€ ou 2 % du chiffre d'affaires mondial.</li>
+                        <li>L'ANSSI prépare le référentiel <strong>ReCyF</strong> (version de travail 2.5 du 17 mars 2026, 20 objectifs de sécurité).</li>
+                    </ul>
+                    <p class="src">Sources : <a href="https://www.vie-publique.fr/loi/295752-projet-de-loi-resilience-infrastructures-critiques-cybersecurite" target="_blank" rel="noopener">Vie publique</a> · <a href="https://www.pilote-nis2.fr/guides/loi-resilience-nis2-france" target="_blank" rel="noopener">pilote-nis2.fr</a></p>
+                </li>
+                <li>
+                    <span class="date">4 déc. 2026</span><span class="cat menace">Ingérence</span>
+                    <h3>Présidentielle 2027 : plus de 150 opérations d'ingérence déjà détectées</h3>
+                    <p>Le chef de Viginum indique que plus de 150 opérations d'ingérence numérique étrangère visant des candidats ont été détectées depuis l'été. Il désigne la Russie comme « l'acteur le plus agressif », par exemple avec la campagne de faux comptes « Matriochka ». Quatre leviers sont décrits : discréditer un candidat, mettre en doute la sincérité du scrutin, attaquer les médias, exploiter les fractures de la société.</p>
+                    <p class="src">Sources : <a href="https://lcp.fr/actualites/ingerences-etrangeres-a-cinq-mois-de-la-presidentielle-la-france-a-deja-detecte-plus-de" target="_blank" rel="noopener">LCP</a> · contrepoint : <a href="https://www.iris-france.org/analyse/ingerences-numeriques-etrangeres-une-menace-surestimee-lors-des-municipales-2026/" target="_blank" rel="noopener">IRIS, « une menace surestimée lors des municipales 2026 ? »</a></p>
+                </li>
+                <li>
+                    <span class="date">16-19 nov. 2026</span><span class="cat defense">Défense</span>
+                    <h3>European Cyber Week à Rennes</h3>
+                    <p>11<sup>e</sup> édition du grand rendez-vous de la cyberdéfense, organisée par le Pôle d'excellence cyber. Le COMCYBER y anime une table ronde sur la défense de la Nation dans le cyberespace (citoyens, entreprises, armées), un séminaire sur les menaces cognitives et la désinformation, et une journée de wargaming cyber.</p>
+                    <p class="src">Source : <a href="https://www.defense.gouv.fr/comcyber/actualites/european-cyber-week-2026-comcyber-au-grand-rendez-vous-cyber-france" target="_blank" rel="noopener">ministère des Armées</a></p>
+                </li>
+                <li>
+                    <span class="date">Été 2026</span><span class="cat menace">Fuites de données</span>
+                    <h3>Un « été noir » pour les systèmes de l'État</h3>
+                    <p>D'après le rapport REACTIV de l'ANSSI repris par la presse, l'agence a été informée de 99 violations de données depuis le 1<sup>er</sup> août 2026, dont 67 confirmées. Les volumes cumulés approchent 55 millions de profils, avec des doublons entre incidents.</p>
+                    <ul>
+                        <li>Intrusion dans GAIA (Éducation nationale) : données de 4,35 millions d'enseignants exfiltrées.</li>
+                        <li>Portail du SNU : environ 275 000 comptes exposés par une faille de type IDOR (contrôle d'accès manquant).</li>
+                        <li>Un compte de messagerie Tchap d'agent compromis, puis des conversations exfiltrées.</li>
+                    </ul>
+                    <p class="src">Source : <a href="https://www.cyberattaque.org/lanssi-revele-un-ete-noir-pour-letat-pres-de-55-millions-de-profils-concernes-par-des-fuites-de-donnees/" target="_blank" rel="noopener">cyberattaque.org</a> (synthèse du rapport ANSSI)</p>
+                </li>
+                <li>
+                    <span class="date">11 sept. 2026</span><span class="cat loi">Réglementation</span>
+                    <h3>Cyber Resilience Act : les fabricants doivent signaler leurs failles</h3>
+                    <p>Premier volet du règlement européen sur la cyberrésilience : les fabricants de produits numériques (logiciels, objets connectés) doivent signaler toute vulnérabilité activement exploitée et tout incident grave. Le calendrier est fixé : alerte précoce sous 24 h, notification complète sous 72 h, rapport final ensuite. Les signalements passent par une plateforme européenne unique gérée par l'ENISA, qui prévient aussi le CERT-FR de l'ANSSI. Les autres obligations, dont le marquage CE, s'appliqueront à partir du 11 décembre 2027.</p>
+                    <p class="src">Sources : <a href="https://commission.europa.eu/news-and-media/news/safer-and-more-secure-digital-products-2026-09-11_fr" target="_blank" rel="noopener">Commission européenne</a> · <a href="https://next.ink/255197/cyber-resilience-act-les-obligations-de-signalement-entrent-en-vigueur-le-11-septembre/" target="_blank" rel="noopener">Next</a></p>
+                </li>
+                <li>
+                    <span class="date">16 août 2026</span><span class="cat defense">Défense</span>
+                    <h3>Actualisation de la loi de programmation militaire</h3>
+                    <p>La loi ajoute 36 milliards d'euros sur 2026-2030 aux 413 milliards déjà prévus, soit environ 436 milliards sur 2024-2030. Elle fait suite à la Revue nationale stratégique 2025. Elle crée aussi un « état d'alerte de sécurité nationale », un nouveau service national, et renforce les obligations des opérateurs d'importance vitale (OIV).</p>
+                    <p class="src">Source : <a href="https://www.vie-publique.fr/loi/302742-actualisation-lpm-2024-2030-etat-dalerte-de-securite-nationale-loi-2026" target="_blank" rel="noopener">Vie publique</a></p>
+                </li>
+                <li>
+                    <span class="date">11 mai 2026</span><span class="cat defense">Réserve</span>
+                    <h3>L'armée de l'Air recrute des réservistes cyber</h3>
+                    <p>Créé en novembre 2025 sur la base aérienne de Villacoublay, l'escadron de réserve de cyberdéfense (ERCy) recherche des profils Bac+3 en cybersécurité, jeunes diplômés acceptés. Les missions : audits de conformité et tests d'intrusion sur les systèmes de l'armée de l'Air et de l'Espace, au moins 15 jours par an.</p>
+                    <p class="src">Source : <a href="https://www.defense.gouv.fr/comcyber/actualites/montee-puissance-lescadron-reserve-cyberdefense-ercy" target="_blank" rel="noopener">ministère des Armées</a></p>
+                </li>
+                <li>
+                    <span class="date">5 mai 2026</span><span class="cat strategie">Stratégie</span>
+                    <h3>Feuille de route cyber de l'État 2026-2027</h3>
+                    <p>Validée par le comité stratégique de la sécurité numérique, elle fixe 10 axes prioritaires aux administrations, en lien avec NIS2 qui les inclut désormais :</p>
+                    <ul>
+                        <li>homologation des systèmes d'information à enjeux d'ici fin 2026 ;</li>
+                        <li>protection des services exposés sur Internet (DNS, messagerie) ;</li>
+                        <li>authentification multifacteur et gestion automatisée des identités ;</li>
+                        <li>sauvegardes et plans de reprise testés régulièrement ;</li>
+                        <li>préparation à la cryptographie post-quantique d'ici 2030.</li>
+                    </ul>
+                    <p class="src">Source : <a href="https://www.defense.gouv.fr/comcyber/actualites/feuille-route-cyber-letat-2026-2027-renforcer-resilience-numerique" target="_blank" rel="noopener">ministère des Armées</a></p>
+                </li>
+                <li>
+                    <span class="date">5 mai 2026</span><span class="cat menace">Santé</span>
+                    <h3>Santé : moins de rançongiciels, plus de comptes compromis</h3>
+                    <p>L'observatoire du CERT Santé recense 764 incidents déclarés en 2025, un niveau stable, et 38 % d'entre eux ont dégradé ou interrompu la prise en charge des patients. Les rançongiciels reculent de 30 %, mais les compromissions de comptes, les fuites de données et les arnaques au faux virement progressent.</p>
+                    <p class="src">Source : <a href="https://esante.gouv.fr/actualites/cybersecurite-un-niveau-de-menace-qui-s-installe-une-resilience-qui-s-organise" target="_blank" rel="noopener">Agence du numérique en santé</a></p>
+                </li>
+                <li>
+                    <span class="date">24 avr. 2026</span><span class="cat menace">Cybercriminalité</span>
+                    <h3>453 200 atteintes numériques en 2025</h3>
+                    <p>Selon le rapport du COMCYBER-MI, c'est +87 % en cinq ans. 61,9 % sont des atteintes aux biens (escroqueries, arnaques en ligne), 33 % des atteintes aux personnes et 4,7 % des atteintes aux institutions.</p>
+                    <p class="src">Source : <a href="https://www.vie-publique.fr/rapport/302981-rapport-annuel-sur-la-cybercriminalite-2026" target="_blank" rel="noopener">Vie publique</a></p>
+                </li>
+                <li>
+                    <span class="date">14 avr. 2026</span><span class="cat loi">Souveraineté</span>
+                    <h3>SecNumCloud devient obligatoire pour les données sensibles de l'État</h3>
+                    <p>Près de deux ans après la loi SREN, le décret n° 2026-272 impose à l'État et à six groupements publics d'héberger leurs données sensibles chez un prestataire de cloud qualifié SecNumCloud par l'ANSSI, à l'abri des lois extraterritoriales comme le Cloud Act américain. Les projets déjà engagés ont au plus 18 mois pour migrer.</p>
+                    <p class="src">Source : <a href="https://www.banquedesterritoires.fr/secnumcloud-6-gip-assujettis-les-donnees-sensibles-enfin-definies" target="_blank" rel="noopener">Banque des Territoires</a></p>
+                </li>
+                <li>
+                    <span class="date">26 mars 2026</span><span class="cat menace">Victimes</span>
+                    <h3>Plus de 500 000 victimes assistées par Cybermalveillance.gouv.fr</h3>
+                    <p>C'est +20 % sur un an. Les demandes d'aide liées aux violations de données bondissent de 107 %. Le service 17Cyber, lancé fin 2024, porte cette hausse. Le groupement doit aussi piloter le futur portail cyber national.</p>
+                    <p class="src">Sources : <a href="https://www.cybermalveillance.gouv.fr/medias/2026/03/CP-RA2026.pdf" target="_blank" rel="noopener">communiqué Cybermalveillance (PDF)</a> · <a href="https://www.banquedesterritoires.fr/cybermalveillance-charge-de-piloter-le-portail-cyber-national" target="_blank" rel="noopener">Banque des Territoires</a></p>
+                </li>
+                <li>
+                    <span class="date">20 mars 2026</span><span class="cat menace">Alerte</span>
+                    <h3>Messageries instantanées : des comptes de responsables visés</h3>
+                    <p>Le Centre de coordination des crises cyber (C4), piloté par l'ANSSI avec notamment le COMCYBER, alerte sur des attaques contre les comptes de messagerie (par exemple Signal) de personnalités politiques et de cadres de l'État. Les attaquants se font passer pour un support technique ou font scanner un QR code piégé. Ils détournent ainsi l'association d'appareils pour prendre le contrôle du compte.</p>
+                    <p class="src">Source : <a href="https://www.defense.gouv.fr/comcyber/actualites/ciblage-messageries-instantanees-recrudescence-campagnes-dattaques-visant-comptes-messageries" target="_blank" rel="noopener">ministère des Armées</a></p>
+                </li>
+                <li>
+                    <span class="date">11 mars 2026</span><span class="cat menace">Menace</span>
+                    <h3>Panorama de la cybermenace 2025 de l'ANSSI</h3>
+                    <p>1 366 incidents traités (sur 3 586 événements de sécurité), un niveau stable par rapport à 2024 mais bien au-dessus de 2022 (831).</p>
+                    <ul>
+                        <li>Secteurs les plus touchés : éducation et recherche (34 %), ministères et collectivités (24 %), santé (10 %), télécoms (9 %).</li>
+                        <li>Les PME, TPE et ETI subissent surtout des rançongiciels. Les administrations sont surtout visées par de l'espionnage, attribué notamment à la Russie et à la Chine.</li>
+                        <li>L'IA générative rend les attaques plus sophistiquées et crée de nouvelles failles, par exemple du code vulnérable généré par une IA compromise.</li>
+                    </ul>
+                    <p class="src">Source : <a href="https://www.vie-publique.fr/en-bref/302500-quel-niveau-de-cybermenaces-en-2025" target="_blank" rel="noopener">Vie publique (synthèse du panorama ANSSI)</a></p>
+                </li>
+                <li>
+                    <span class="date">2-4 févr. 2026</span><span class="cat defense">Formation</span>
+                    <h3>Exercice Cyber Humanum Est à Nancy</h3>
+                    <p>Environ 250 participants, dont 125 étudiants de Bac+3 à Bac+6, se sont affrontés dans une crise cyber fictive entre trois pays : lutte informatique défensive (LID), offensive (LIO) et d'influence (L2I). L'exercice a été conçu à 95 % par des réservistes opérationnels du COMCYBER.</p>
+                    <p class="src">Source : <a href="https://www.defense.gouv.fr/comcyber/actualites/immersion-lexercice-cyber-humanum-est-edition-2026" target="_blank" rel="noopener">ministère des Armées</a></p>
+                </li>
+                <li>
+                    <span class="date">29 janv. 2026</span><span class="cat strategie">Stratégie</span>
+                    <h3>Stratégie nationale de cybersécurité 2026-2030</h3>
+                    <p>Publiée par le SGDSN dans la continuité de la Revue nationale stratégique, elle vise « une résilience cyber de premier rang » d'ici 2030, autour de cinq piliers :</p>
+                    <ul>
+                        <li>faire de la France le plus grand vivier de talents cyber d'Europe (axe prioritaire) ;</li>
+                        <li>renforcer la résilience cyber de la Nation ;</li>
+                        <li>entraver l'expansion de la cybermenace ;</li>
+                        <li>garder la maîtrise de la sécurité de nos fondements numériques ;</li>
+                        <li>soutenir la sécurité et la stabilité du cyberespace en Europe et à l'international.</li>
+                    </ul>
+                    <p class="src">Source : <a href="https://www.sgdsn.gouv.fr/files/files/Publications/20260129_SNC-FR.pdf" target="_blank" rel="noopener">SGDSN (PDF)</a></p>
+                </li>
+            </ol>
+            <p class="note">Plus tôt dans ma veille (2026) : l'IA de défense (agence AMIAD, projet Artemis.IA), le Commissariat au numérique de défense et les métiers de la DGSE / DGSI. Tous les liens sont dans <a href="https://app.flus.fr/collections/1854298443196654360" target="_blank" rel="noopener">ma collection Flus</a>.</p>
+        </section>
+
+        <!-- Ce que j'en retiens -->
+        <section class="v-block orange" aria-labelledby="t-retiens">
+            <h2 id="t-retiens"><i class="fas fa-lightbulb"></i>Ce que j'en retiens pour mon métier</h2>
+            <div class="takeaways">
+                <div class="takeaway">
+                    <h3>Ce que je fais en TP sera bientôt obligatoire</h3>
+                    <p>Avec NIS2, des milliers d'organisations vont devoir prouver qu'elles sont protégées. Ce qu'on leur demande, je l'ai déjà fait en TP : des VLAN, un pare-feu, des certificats, des sauvegardes, un compte par personne.</p>
+                </div>
+                <div class="takeaway">
+                    <h3>La plupart des fuites, ce sont des accès mal protégés</h3>
+                    <p>Dans les fuites de 2026 qui touchent l'État, on retrouve surtout des comptes volés et des pages qui ne vérifiaient pas qui les consultait (IDOR), pas des attaques de hackers géniaux. La double authentification et les droits limités au strict nécessaire auraient suffi dans beaucoup de cas.</p>
+                </div>
+                <div class="takeaway">
+                    <h3>Les écoles sont les plus touchées</h3>
+                    <p>34 % des incidents traités par l'ANSSI en 2025 concernent l'éducation et la recherche. Mon stage s'est passé dans un lycée : la sécurité y compte donc autant que dans une entreprise.</p>
+                </div>
+                <div class="takeaway">
+                    <h3>On attaque aussi l'information</h3>
+                    <p>Viginum a repéré plus de 150 opérations de désinformation venues de l'étranger. Ce ne sont pas des serveurs qu'on attaque, mais ce que les gens croient. Cette veille m'a appris à vérifier d'où vient une info avant de la reprendre.</p>
+                </div>
+                <div class="takeaway">
+                    <h3>Il y a de la place pour mon profil</h3>
+                    <p>La stratégie nationale met la formation en premier, parce qu'il manque des gens. Exercices pour étudiants, réserve cyber de l'armée de l'Air, recrutements à la DGSI : il existe des portes d'entrée pour un profil systèmes et réseaux.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="doc-buttons" style="margin-top: 2.5rem;">
+            <a href="https://app.flus.fr/collections/1854298443196654360" target="_blank" rel="noopener" class="btn-primary"><i class="fas fa-rss"></i> Consulter ma collection Flus</a>
+            <a href="index.html#projects" class="btn-secondary"><i class="fas fa-th-large"></i> Voir mes projets</a>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p>&copy; 2026 Romain Guil. Portfolio BTS SIO SISR.</p>
+            <ul class="footer-links">
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="https://www.linkedin.com/in/romain-g-532907336/" target="_blank" rel="noopener">LinkedIn</a></li>
+                <li><a href="https://github.com/RomainGUIL" target="_blank" rel="noopener">GitHub</a></li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
